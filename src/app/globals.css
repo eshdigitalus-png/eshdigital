@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Surfaces */
+  --bg-void: #03050a;
+  --bg-dark: #03050a;
+  --surface-dark: #070c17;
+  --surface-dark-elevated: #0b1424;
+  --bg-light: #f6f8fb;
+  --surface-light: #ffffff;
+
+  /* Ink */
+  --ink-on-dark: #f2f6fc;
+  --muted-on-dark: #93a6c1;
+  --ink-on-light: #09101c;
+  --muted-on-light: #475569;
+
+  /* True Extracted Brand Palette from public/brand/logo2.jpeg */
+  --brand-cyan: #63d9ef;
+  --brand-blue: #376bb3;
+  --brand-deep: #0a1a31;
+  --brand-ice: #dfeaef;
+  --brand-blue-light-ui: #0b53d9;
+
+  /* Soft Architectural Hairlines */
+  --border-dark: rgba(255, 255, 255, 0.09);
+  --border-light: rgba(9, 16, 28, 0.1);
+
+  /* Fonts */
+  --font-display-en: "Inter Tight";
+  --font-body-en: "Inter";
+  --font-cairo: "Cairo";
+
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg-void: var(--bg-void);
+  --color-bg-light: var(--bg-light);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-deep: var(--brand-deep);
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--ink-on-dark);
+  scroll-behavior: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--ink-on-dark);
+  overflow-x: clip;
+}
+
+/* English typography */
+html[lang="en"] body {
+  font-family: var(--font-body-en), system-ui, -apple-system, sans-serif;
+}
+
+html[lang="en"] .font-display {
+  font-family: var(--font-display-en), var(--font-body-en), system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+/* Arabic typography — Cairo (القاهرة) everywhere, ZERO English mixing */
+html[lang="ar"] body {
+  font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
+}
+
+html[lang="ar"] .font-display {
+  font-family: var(--font-cairo), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+::selection {
+  background-color: rgba(99, 217, 239, 0.28);
+  color: #ffffff;
+}
+
+/* Subtle non-blocking cinema grain */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  mix-blend-mode: screen;
+}
+
+/* Soft luminous glass surface for cinematic showcase plates */
+.cinema-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 20, 38, 0.82) 0%,
+    rgba(5, 9, 18, 0.72) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Masked line reveals */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* 3D perspective helper for showcase cards */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+/* Lenis hygiene */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-curtain {
+    display: none !important;
+  }
+}
+
+/* Smooth fade-in for dynamic transitions */
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-rise {
+  animation: softRise 0.42s var(--ease-architectural) both;
+}
+
+/* Subtle pulsing dot for live assistant demo */
+@keyframes softPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.4s ease-in-out infinite;
+}

@@ -1,0 +1,32 @@
+{
+  "cyan": "#63D9EF",
+  "cyanRgb": [
+    99,
+    217,
+    239
+  ],
+  "blue": "#376BB3",
+  "blueRgb": [
+    55,
+    107,
+    179
+  ],
+  "deep": "#0A1A31",
+  "deepRgb": [
+    10,
+    26,
+    49
+  ],
+  "ice": "#DFEAEF",
+  "iceRgb": [
+    223,
+    234,
+    239
+  ],
+  "sampleCounts": {
+    "cyan": 1517,
+    "blue": 1130,
+    "deep": 30663,
+    "ice": 4920
+  }
+}
