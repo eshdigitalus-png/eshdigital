@@ -51,10 +51,16 @@ export function HomeView({ locale }: HomeViewProps) {
         <PrototypeStage
           locale={locale}
           dict={dict.prototype}
-          audienceLabels={dict.hero.audiences.map((a) => ({
-            key: a.key,
-            label: a.label,
-          }))}
+          audienceLabels={[
+            ...dict.hero.audiences.map((a) => ({
+              key: a.key,
+              label: a.label,
+            })),
+            {
+              key: "wedding",
+              label: locale === "ar" ? "دعوات زفاف ومناسبات" : "Wedding Invitations",
+            },
+          ]}
         />
         <FaqStage locale={locale} dict={dict.faq} />
         <FinaleStage locale={locale} dict={dict.finale} />

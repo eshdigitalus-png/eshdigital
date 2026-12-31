@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Globe,
   ShoppingBag,
@@ -8,10 +8,16 @@ import {
   Palette,
   Sparkles,
   Check,
+  Heart,
+  MapPin,
+  Calendar,
+  ArrowUpLeft,
+  ArrowUpRight,
 } from "lucide-react";
 import type { Locale } from "@/config/site";
 import type { LocaleDictionary } from "@/data/locales/types";
 import { TiltCard } from "@/components/ui/TiltCard";
+import { useSmoothScroll } from "@/components/motion/LenisProvider";
 
 interface ServicesStageProps {
   locale: Locale;
@@ -24,7 +30,12 @@ interface ServicesStageProps {
  */
 export function ServicesStage({ locale, dict }: ServicesStageProps) {
   const isRtl = locale === "ar";
+  const { scrollTo } = useSmoothScroll();
   const [web, ecommerce, software, ai, creative] = dict.systems;
+  const [inviteTheme, setInviteTheme] = useState<"dark" | "ivory">("dark");
+  const [rsvpDone, setRsvpDone] = useState(false);
+  const ArrowIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
+  const isIvory = inviteTheme === "ivory";
 
   return (
     <section
@@ -200,6 +211,259 @@ export function ServicesStage({ locale, dict }: ServicesStageProps) {
                     style={{ backgroundColor: hex }}
                   />
                 ))}
+              </div>
+            </div>
+          </TiltCard>
+          {/* Row 3: Full-Width Luxury Creative Service — Digital Wedding & Event Invitations */}
+          <TiltCard className="lg:col-span-12 rounded-[28px]" intensity={3}>
+            <div
+              className="rounded-[28px] border p-7 sm:p-11 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative overflow-hidden"
+              style={{
+                borderColor: "rgba(230, 198, 135, 0.28)",
+                background:
+                  "linear-gradient(135deg, rgba(19, 15, 22, 0.94) 0%, rgba(7, 11, 20, 0.92) 55%, rgba(13, 18, 30, 0.95) 100%)",
+              }}
+            >
+              {/* Subtle warm champagne glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-28 -start-20 h-72 w-72 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(230, 198, 135, 0.16) 0%, transparent 68%)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 -end-20 h-72 w-72 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(99, 217, 239, 0.1) 0%, transparent 68%)",
+                }}
+              />
+
+              {/* Start Column: Copy + Features + CTA */}
+              <div className="relative z-10 lg:col-span-6 text-start">
+                <span
+                  className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-bold"
+                  style={{
+                    backgroundColor: "rgba(230, 198, 135, 0.14)",
+                    color: "#F0D59C",
+                    border: "1px solid rgba(230, 198, 135, 0.3)",
+                  }}
+                >
+                  <Heart className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{dict.wedding.badge}</span>
+                </span>
+
+                <h3 className="font-display mt-5 text-[28px] sm:text-[38px] font-extrabold text-[#FBF7EE] leading-[1.2]">
+                  {dict.wedding.title}
+                </h3>
+
+                <p className="mt-4 text-[16.5px] leading-[1.75] text-[#CBC3B5] max-w-[50ch]">
+                  {dict.wedding.summary}
+                </p>
+
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {dict.wedding.features.map((feat) => (
+                    <div
+                      key={feat}
+                      className="flex items-center gap-2.5 text-[14px] font-semibold text-[#F5EFE3]"
+                    >
+                      <Check
+                        className="h-4 w-4 shrink-0"
+                        style={{ color: "#E6C687" }}
+                        aria-hidden="true"
+                      />
+                      <span>{feat}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => scrollTo("#prototype")}
+                  className="group mt-8 inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-[14.5px] font-bold text-[#14100A] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                  style={{
+                    background: "linear-gradient(135deg, #F3D9A4 0%, #D9B36C 100%)",
+                  }}
+                >
+                  <span>{dict.wedding.cta}</span>
+                  <ArrowIcon
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+
+              {/* End Column: Interactive Luxury Digital Wedding Invitation Card */}
+              <div className="relative z-10 lg:col-span-6 flex flex-col items-center">
+                {/* Theme switcher for the live card */}
+                <div className="mb-4 flex items-center gap-2">
+                  <span className="text-[11.5px] font-medium text-[#A9A091] me-1">
+                    {dict.wedding.sampleTag}:
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setInviteTheme("dark")}
+                    className={`rounded-full px-3 py-1 text-[11.5px] font-bold transition-colors cursor-pointer ${
+                      !isIvory
+                        ? "bg-[#E6C687] text-[#14100A]"
+                        : "border border-white/15 text-[#CBC3B5] hover:text-white"
+                    }`}
+                  >
+                    {dict.wedding.themeDark}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInviteTheme("ivory")}
+                    className={`rounded-full px-3 py-1 text-[11.5px] font-bold transition-colors cursor-pointer ${
+                      isIvory
+                        ? "bg-[#FBF7EE] text-[#1F1A12]"
+                        : "border border-white/15 text-[#CBC3B5] hover:text-white"
+                    }`}
+                  >
+                    {dict.wedding.themeIvory}
+                  </button>
+                </div>
+
+                {/* Live Invitation Preview Frame */}
+                <div
+                  className="w-full max-w-[360px] rounded-[28px] p-3 shadow-[0_28px_80px_rgba(0,0,0,0.55)] transition-colors duration-500"
+                  style={{
+                    backgroundColor: isIvory ? "#F7F1E5" : "#0D0B10",
+                    border: isIvory
+                      ? "1px solid rgba(154, 120, 56, 0.35)"
+                      : "1px solid rgba(230, 198, 135, 0.32)",
+                  }}
+                >
+                  <div
+                    className="rounded-[22px] px-6 py-7 text-center relative overflow-hidden"
+                    style={{
+                      border: isIvory
+                        ? "1px solid rgba(154, 120, 56, 0.28)"
+                        : "1px solid rgba(230, 198, 135, 0.22)",
+                    }}
+                  >
+                    {/* Fine ornamental heart crest */}
+                    <div className="flex items-center justify-center gap-3 mb-4" aria-hidden="true">
+                      <span
+                        className="h-px w-8"
+                        style={{
+                          backgroundColor: isIvory
+                            ? "rgba(154, 120, 56, 0.45)"
+                            : "rgba(230, 198, 135, 0.45)",
+                        }}
+                      />
+                      <Heart
+                        className="h-4 w-4"
+                        style={{ color: isIvory ? "#9A7838" : "#E6C687" }}
+                      />
+                      <span
+                        className="h-px w-8"
+                        style={{
+                          backgroundColor: isIvory
+                            ? "rgba(154, 120, 56, 0.45)"
+                            : "rgba(230, 198, 135, 0.45)",
+                        }}
+                      />
+                    </div>
+
+                    <p
+                      className="text-[12px] font-medium leading-[1.6]"
+                      style={{ color: isIvory ? "#6F624D" : "#B8AD99" }}
+                    >
+                      {dict.wedding.inviteLine}
+                    </p>
+
+                    <h4
+                      className="font-display mt-3 text-[28px] sm:text-[32px] font-extrabold leading-[1.2]"
+                      style={{ color: isIvory ? "#1F1A12" : "#FBF7EE" }}
+                    >
+                      {dict.wedding.coupleNames}
+                    </h4>
+
+                    <div
+                      className="mt-4 space-y-1.5 text-[12.5px] font-semibold"
+                      style={{ color: isIvory ? "#4E4332" : "#DED3BE" }}
+                    >
+                      <p className="inline-flex items-center justify-center gap-1.5">
+                        <Calendar
+                          className="h-3.5 w-3.5"
+                          style={{ color: isIvory ? "#9A7838" : "#E6C687" }}
+                          aria-hidden="true"
+                        />
+                        <span>{dict.wedding.dateLine}</span>
+                      </p>
+                      <p className="flex items-center justify-center gap-1.5">
+                        <MapPin
+                          className="h-3.5 w-3.5"
+                          style={{ color: isIvory ? "#9A7838" : "#E6C687" }}
+                          aria-hidden="true"
+                        />
+                        <span>{dict.wedding.venueLine}</span>
+                      </p>
+                    </div>
+
+                    {/* Calm illustrative countdown trio */}
+                    <div className="mt-5 grid grid-cols-3 gap-2">
+                      {[
+                        { num: "24", label: dict.wedding.countdownLabels[0] },
+                        { num: "08", label: dict.wedding.countdownLabels[1] },
+                        { num: "45", label: dict.wedding.countdownLabels[2] },
+                      ].map((slot) => (
+                        <div
+                          key={slot.label}
+                          className="rounded-xl py-2.5 px-2"
+                          style={{
+                            backgroundColor: isIvory
+                              ? "rgba(154, 120, 56, 0.08)"
+                              : "rgba(230, 198, 135, 0.08)",
+                            border: isIvory
+                              ? "1px solid rgba(154, 120, 56, 0.16)"
+                              : "1px solid rgba(230, 198, 135, 0.16)",
+                          }}
+                        >
+                          <p
+                            dir="ltr"
+                            className="font-display text-[19px] font-extrabold tabular-nums leading-none"
+                            style={{ color: isIvory ? "#1F1A12" : "#F3D9A4" }}
+                          >
+                            {slot.num}
+                          </p>
+                          <p
+                            className="mt-1 text-[10.5px] font-medium"
+                            style={{ color: isIvory ? "#6F624D" : "#B8AD99" }}
+                          >
+                            {slot.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Interactive RSVP demo button */}
+                    <button
+                      type="button"
+                      onClick={() => setRsvpDone((prev) => !prev)}
+                      className="mt-5 w-full rounded-full py-2.5 text-[13px] font-bold transition-transform active:scale-[0.98] cursor-pointer inline-flex items-center justify-center gap-1.5"
+                      style={{
+                        backgroundColor: rsvpDone
+                          ? isIvory
+                            ? "#1E5B3E"
+                            : "#216A49"
+                          : isIvory
+                            ? "#1F1A12"
+                            : "#E6C687",
+                        color: rsvpDone ? "#FFFFFF" : isIvory ? "#FBF7EE" : "#14100A",
+                      }}
+                    >
+                      {rsvpDone && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                      <span>
+                        {rsvpDone ? dict.wedding.rsvpConfirmed : dict.wedding.rsvpIdle}
+                      </span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </TiltCard>

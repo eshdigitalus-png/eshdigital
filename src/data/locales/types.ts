@@ -75,6 +75,23 @@ export interface LocaleDictionary {
       brandTitle: string;
       brandTags: string[];
     };
+    wedding: {
+      badge: string;
+      title: string;
+      summary: string;
+      features: string[];
+      cta: string;
+      sampleTag: string;
+      themeDark: string;
+      themeIvory: string;
+      coupleNames: string;
+      inviteLine: string;
+      dateLine: string;
+      venueLine: string;
+      countdownLabels: [string, string, string];
+      rsvpIdle: string;
+      rsvpConfirmed: string;
+    };
   };
   work: {
     label: string;
