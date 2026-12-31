@@ -1,42 +1,67 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/config/site";
 import { getDictionary } from "@/data/locales";
 import "../globals.css";
 
 const dict = getDictionary("en");
 
+export const viewport: Viewport = {
+  themeColor: "#03050A",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${siteConfig.brand.domain}`),
   title: dict.meta.title,
   description: dict.meta.description,
+  applicationName: siteConfig.brand.name,
+  keywords: [
+    "ESH DIGITAL",
+    "web design",
+    "e-commerce",
+    "B2B catalogs",
+    "custom software",
+    "AI automation",
+    "bilingual websites",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
   alternates: {
-    canonical: "/",
+    canonical: "https://eshdigital.net",
     languages: {
-      en: "/",
-      ar: "/ar",
+      en: "https://eshdigital.net",
+      ar: "https://eshdigital.net/ar",
+      "x-default": "https://eshdigital.net",
     },
   },
   openGraph: {
-    title: dict.meta.title,
-    description: dict.meta.description,
-    url: "/",
-    siteName: siteConfig.brand.name,
+    title: "ESH DIGITAL — Your Business. Built to Grow.",
+    description:
+      "Websites, online stores, custom software, and AI automation for growing businesses. See a free custom prototype before you pay.",
+    url: "https://eshdigital.net",
+    siteName: "ESH DIGITAL",
     images: [
       {
-        url: siteConfig.assets.ogImage,
+        url: siteConfig.assets.ogEn,
+        secureUrl: `https://${siteConfig.brand.domain}${siteConfig.assets.ogEn}`,
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "ESH DIGITAL — Your Business. Built to Grow.",
       },
     ],
     locale: "en_US",
+    alternateLocale: ["ar_AR"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: dict.meta.title,
-    description: dict.meta.description,
-    images: [siteConfig.assets.ogImage],
+    title: "ESH DIGITAL — Your Business. Built to Grow.",
+    description:
+      "Websites, online stores, custom software, and AI automation. See a free custom prototype before you pay.",
+    images: [siteConfig.assets.ogEn],
   },
 };
 

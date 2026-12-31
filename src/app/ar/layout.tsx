@@ -1,42 +1,67 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/config/site";
 import { getDictionary } from "@/data/locales";
 import "../globals.css";
 
 const dict = getDictionary("ar");
 
+export const viewport: Viewport = {
+  themeColor: "#03050A",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${siteConfig.brand.domain}`),
   title: dict.meta.title,
   description: dict.meta.description,
+  applicationName: "إي إس إتش ديجيتال — ESH DIGITAL",
+  keywords: [
+    "إي إس إتش ديجيتال",
+    "ESH DIGITAL",
+    "تصميم مواقع",
+    "متاجر إلكترونية",
+    "كتالوجات جملة",
+    "برمجيات مخصصة",
+    "ذكاء اصطناعي",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
   alternates: {
-    canonical: "/ar",
+    canonical: "https://eshdigital.net/ar",
     languages: {
-      en: "/",
-      ar: "/ar",
+      en: "https://eshdigital.net",
+      ar: "https://eshdigital.net/ar",
+      "x-default": "https://eshdigital.net",
     },
   },
   openGraph: {
-    title: dict.meta.title,
-    description: dict.meta.description,
-    url: "/ar",
-    siteName: siteConfig.brand.name,
+    title: "إي إس إتش ديجيتال — تجارتك تستحق أن تكبر.",
+    description:
+      "نبني موقعك الإلكتروني ومتجرك ومساعدك الذكي — لتصل لعملاء أكثر وتدير عملك بهدوء. شاهد نموذجك المخصص مجاناً قبل الدفع.",
+    url: "https://eshdigital.net/ar",
+    siteName: "إي إس إتش ديجيتال · ESH DIGITAL",
     images: [
       {
-        url: siteConfig.assets.ogImage,
+        url: siteConfig.assets.ogAr,
+        secureUrl: `https://${siteConfig.brand.domain}${siteConfig.assets.ogAr}`,
         width: 1200,
         height: 630,
-        alt: "ESH DIGITAL — تجارتك تستحق أن تكبر.",
+        type: "image/jpeg",
+        alt: "إي إس إتش ديجيتال — تجارتك تستحق أن تكبر.",
       },
     ],
     locale: "ar_AR",
+    alternateLocale: ["en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: dict.meta.title,
-    description: dict.meta.description,
-    images: [siteConfig.assets.ogImage],
+    title: "إي إس إتش ديجيتال — تجارتك تستحق أن تكبر.",
+    description:
+      "مواقع إلكترونية، متاجر وجملة، برمجيات مخصصة، وذكاء اصطناعي. شاهد نموذجك المخصص مجاناً قبل الدفع.",
+    images: [siteConfig.assets.ogAr],
   },
 };
 

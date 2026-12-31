@@ -39,7 +39,9 @@ export const siteConfig = {
     emblemScreenPng: "/brand/optimized/emblem-screen.png",
     lockupScreen: "/brand/optimized/lockup-final.webp",
     logoIconSquare: "/brand/optimized/logo-icon-square.png",
-    ogImage: "/brand/optimized/og-image.png",
+    ogImage: "/brand/optimized/og-en.jpg",
+    ogEn: "/brand/optimized/og-en.jpg",
+    ogAr: "/brand/optimized/og-ar.jpg",
   },
   locales: {
     defaultLocale: "en" as const,
