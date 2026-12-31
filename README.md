@@ -43,6 +43,6 @@ The data layer is already separated cleanly so an admin dashboard can be added w
 ## Pre-Launch Checklist
 - [ ] Verify `https://ygcarss.com` and flip `isVerified: true` in `src/data/projects.ts` if live.
 - [ ] Confirm final pricing packages, Facebook page URL, Instagram, and WhatsApp inside `src/config/site.ts`.
-- [ ] Upgrade `next` from `15.3.5` to a patched `15.x` release (`CVE-2025-66478`).
+- [x] Upgrade `next` from `15.3.5` to a patched `15.x` release (`15.5.31`, resolves `CVE-2025-66478`).
 - [ ] Connect SMTP/Resend and database for `/api/prototype`.
 - [ ] Review `/privacy` and `/terms` with legal counsel.
