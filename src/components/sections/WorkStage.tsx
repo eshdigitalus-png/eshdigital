@@ -13,16 +13,12 @@ interface WorkStageProps {
   dict: LocaleDictionary["work"];
 }
 
-/**
- * Full-width alternating editorial trust showcases — placed RIGHT AFTER THE HERO
- * so business owners immediately see real verified work built by our founder.
- */
 function WorkFrame({ project, locale }: { project: ProjectRecord; locale: Locale }) {
-  const isYemen = project.id === "yemeni-community-moscow";
+  const domain = project.url.replace("https://", "").replace(/\/$/, "");
 
-  if (isYemen) {
+  if (project.screenshot) {
     return (
-      <div className="rounded-[24px] bg-[#0B1220] p-3 sm:p-4 shadow-[0_28px_70px_rgba(9,16,28,0.18)]">
+      <div className="rounded-[24px] bg-[#0B1220] p-3 sm:p-4 shadow-[0_28px_70px_rgba(9,16,28,0.16)]">
         <div className="flex items-center justify-between px-2.5 pb-2.5">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -30,28 +26,28 @@ function WorkFrame({ project, locale }: { project: ProjectRecord; locale: Locale
             <span className="h-2.5 w-2.5 rounded-full bg-[#63D9EF]" />
           </div>
           <span className="text-[12px] font-medium text-[#93A6C1]" dir="ltr">
-            yemenrussia.com/ar
+            {domain}
           </span>
         </div>
         <div className="overflow-hidden rounded-[16px] bg-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/work/yemenrussia.webp"
-            alt={locale === "ar" ? "لقطة حقيقية من موقع الجالية اليمنية في موسكو" : "Live screenshot of Yemeni Community in Moscow"}
+            src={project.screenshot}
+            alt={locale === "ar" ? project.ar.title : project.en.title}
             width={1200}
-            height={1068}
+            height={750}
             loading="lazy"
-            className="w-full h-[260px] sm:h-[380px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
+            className="w-full h-[240px] sm:h-[360px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
       </div>
     );
   }
 
-  // Gobah Tech — honest high-craft platform preview card reflecting real software & network engineering identity
+  // Gobah Tech — clean editorial engineering showcase frame
   return (
     <div
-      className="rounded-[24px] p-3 sm:p-4 shadow-[0_28px_70px_rgba(9,16,28,0.18)]"
+      className="rounded-[24px] p-3 sm:p-4 shadow-[0_28px_70px_rgba(9,16,28,0.16)]"
       style={{
         background: "linear-gradient(155deg, #071224 0%, #030710 100%)",
       }}
@@ -63,11 +59,11 @@ function WorkFrame({ project, locale }: { project: ProjectRecord; locale: Locale
           <span className="h-2.5 w-2.5 rounded-full bg-[#63D9EF]" />
         </div>
         <span className="text-[12px] font-medium text-[#93A6C1]" dir="ltr">
-          gobah-tech.ru/ar
+          {domain}
         </span>
       </div>
 
-      <div className="rounded-[16px] border border-white/[0.1] bg-[#040914] p-7 sm:p-10 min-h-[260px] sm:min-h-[380px] flex flex-col justify-between relative overflow-hidden">
+      <div className="rounded-[16px] border border-white/[0.1] bg-[#040914] p-7 sm:p-10 min-h-[240px] sm:min-h-[360px] flex flex-col justify-between relative overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-20 -end-20 h-64 w-64 rounded-full"
@@ -80,12 +76,12 @@ function WorkFrame({ project, locale }: { project: ProjectRecord; locale: Locale
           <span className="inline-flex items-center gap-2 rounded-full border border-[#63D9EF]/30 bg-[#63D9EF]/10 px-3.5 py-1 text-[12px] font-semibold text-[#63D9EF]">
             {locale === "ar" ? "هندسة برمجيات وشبكات" : "Software & Network Engineering"}
           </span>
-          <h4 className="font-display mt-5 text-[30px] sm:text-[42px] font-extrabold text-[#F2F6FC] leading-[1.15]">
+          <h4 className="font-display mt-5 text-[30px] sm:text-[40px] font-extrabold text-[#F2F6FC] leading-[1.15]">
             Gobah Tech
           </h4>
-          <p className="mt-2 text-[16px] sm:text-[18px] text-[#A3B5CC] max-w-[36ch]">
+          <p className="mt-2 text-[15.5px] sm:text-[17px] text-[#A3B5CC] max-w-[36ch]">
             {locale === "ar"
-              ? "منصة عصام جوبح الشخصية لاستعراض الخدمات التقنية، الخبرات، والمشاريع المنفّذة."
+              ? "منصة عصام جوبح الشخصية لاستعراض الخدمات التقنية والخبرات والمشاريع المنفّذة."
               : "Personal software & network engineering platform presenting services, background, and prior work."}
           </p>
         </div>
@@ -98,10 +94,10 @@ function WorkFrame({ project, locale }: { project: ProjectRecord; locale: Locale
           ].map(({ icon: Icon, label }) => (
             <div
               key={label}
-              className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-3.5 flex flex-col items-start gap-2"
+              className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-3 flex flex-col items-start gap-2"
             >
               <Icon className="h-4.5 w-4.5 text-[#63D9EF]" aria-hidden="true" />
-              <span className="text-[12.5px] font-semibold text-[#DFEAEF]">{label}</span>
+              <span className="text-[12px] font-semibold text-[#DFEAEF]">{label}</span>
             </div>
           ))}
         </div>
@@ -113,11 +109,6 @@ function WorkFrame({ project, locale }: { project: ProjectRecord; locale: Locale
 export function WorkStage({ locale, dict }: WorkStageProps) {
   const isRtl = locale === "ar";
   const verifiedProjects = getVerifiedProjects();
-  // Display Yemeni Community first (live real screenshot front-and-center for immediate trust!)
-  const ordered = [...verifiedProjects].sort((a, b) =>
-    a.id === "yemeni-community-moscow" ? -1 : b.id === "yemeni-community-moscow" ? 1 : 0
-  );
-
   const [selected, setSelected] = useState<ProjectRecord | null>(null);
   const ArrowIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
 
@@ -128,14 +119,13 @@ export function WorkStage({ locale, dict }: WorkStageProps) {
       className="relative z-20 bg-[#F6F8FB] text-[#09101C] py-24 sm:py-32 px-5 sm:px-8"
     >
       <div className="mx-auto max-w-[1320px]">
-        {/* Sharp editorial heading */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#09101C]/10">
           <div>
             <p
               className="text-[13.5px] font-bold mb-2.5"
               style={{ color: "var(--brand-blue-light-ui)" }}
             >
-              {isRtl ? "دليل حقيقي على الجودة" : "Verified Founder Work"}
+              {isRtl ? "4 مشاريع حقيقية منشورة الآن" : "4 Verified Live Projects"}
             </p>
             <h2
               className="font-display font-extrabold text-[#09101C]"
@@ -153,9 +143,9 @@ export function WorkStage({ locale, dict }: WorkStageProps) {
           </p>
         </div>
 
-        {/* Alternating giant showcases */}
+        {/* Clean alternating giant showcases */}
         <div className="mt-16 space-y-20 sm:space-y-28">
-          {ordered.map((project, idx) => {
+          {verifiedProjects.map((project, idx) => {
             const c = locale === "ar" ? project.ar : project.en;
             const reverse = idx % 2 === 1;
 
@@ -164,7 +154,6 @@ export function WorkStage({ locale, dict }: WorkStageProps) {
                 key={project.id}
                 className="group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
               >
-                {/* Giant Visual Frame (7 cols) */}
                 <div className={`lg:col-span-7 ${reverse ? "lg:order-2" : ""}`}>
                   <TiltCard className="rounded-[24px]" intensity={4}>
                     <button
@@ -178,21 +167,20 @@ export function WorkStage({ locale, dict }: WorkStageProps) {
                   </TiltCard>
                 </div>
 
-                {/* Crisp Editorial Story (5 cols) */}
                 <div className={`lg:col-span-5 text-start ${reverse ? "lg:order-1" : ""}`}>
                   <span
                     className="inline-flex items-center gap-2 text-[13px] font-bold"
                     style={{ color: "var(--brand-blue-light-ui)" }}
                   >
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                    {isRtl ? "مشروع منشور للمؤسس" : "Verified Live Build"}
+                    {c.tag}
                   </span>
 
-                  <h3 className="font-display mt-3 text-[30px] sm:text-[40px] font-extrabold text-[#09101C] leading-[1.16]">
+                  <h3 className="font-display mt-3 text-[28px] sm:text-[38px] font-extrabold text-[#09101C] leading-[1.18]">
                     {c.title}
                   </h3>
 
-                  <p className="mt-3 text-[16.5px] leading-[1.72] text-[#475569]">
+                  <p className="mt-3 text-[16px] leading-[1.72] text-[#475569]">
                     {c.nature}
                   </p>
 
@@ -226,7 +214,9 @@ export function WorkStage({ locale, dict }: WorkStageProps) {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 text-[14px] font-bold text-[#475569] hover:text-[#0B53D9] transition-colors"
                       >
-                        <span dir="ltr">{project.url.replace("https://", "").replace("/ar", "")}</span>
+                        <span dir="ltr">
+                          {project.url.replace("https://", "").replace(/\/ar$/, "").replace(/\/$/, "")}
+                        </span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}

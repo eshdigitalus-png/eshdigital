@@ -41,7 +41,7 @@ The data layer is already separated cleanly so an admin dashboard can be added w
 3. Build protected routes under `src/app/admin/` (Auth + CRUD for projects, FAQs, pricing flags, social links, and incoming prototype leads).
 
 ## Pre-Launch Checklist
-- [ ] Verify `https://ygcarss.com` and flip `isVerified: true` in `src/data/projects.ts` if live.
+- [x] Verify `https://ygcarss.com` and `https://alyasserfarms.com` (live HTTP 200, screenshots added to `#work`).
 - [ ] Confirm final pricing packages, Facebook page URL, Instagram, and WhatsApp inside `src/config/site.ts`.
 - [x] Upgrade `next` from `15.3.5` to a patched `15.x` release (`15.5.31`, resolves `CVE-2025-66478`).
 - [ ] Connect SMTP/Resend and database for `/api/prototype`.

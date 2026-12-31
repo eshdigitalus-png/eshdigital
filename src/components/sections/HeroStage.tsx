@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowUpLeft, ArrowUpRight, ArrowDown } from "lucide-react";
 import type { Locale } from "@/config/site";
@@ -11,16 +11,36 @@ interface HeroStageProps {
   locale: Locale;
 }
 
-/**
- * Brand-new Asymmetric Split Hero — 2-second clarity, zero clutter.
- * Start side: pure obsidian calm holding ONE bold headline, ONE sentence, ONE clear CTA.
- * End side: open 3D WebGL sculpture window + real live proof card (yemenrussia.com).
- */
+const LIVE_PREVIEWS = [
+  {
+    src: "/work/yemenrussia.webp",
+    domain: "yemenrussia.com",
+    arTitle: "الجالية اليمنية في موسكو",
+    enTitle: "Yemeni Community in Moscow",
+  },
+  {
+    src: "/work/ygcarss.webp",
+    domain: "ygcarss.com",
+    arTitle: "شركة اليمن والخليج لتأجير السيارات",
+    enTitle: "Yemen & Gulf Car Rental",
+  },
+  {
+    src: "/work/alyasserfarms.webp",
+    domain: "alyasserfarms.com",
+    arTitle: "مزارع آل ياسر",
+    enTitle: "Al Yasser Farms",
+  },
+];
+
 export function HeroStage({ locale }: HeroStageProps) {
   const isRtl = locale === "ar";
   const { scrollTo } = useSmoothScroll();
   const sectionRef = useRef<HTMLElement | null>(null);
+  const [previewIdx, setPreviewIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
   const ArrowIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
+
+  const active = LIVE_PREVIEWS[previewIdx];
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,6 +71,16 @@ export function HeroStage({ locale }: HeroStageProps) {
     return () => ctx.revert();
   }, []);
 
+  // Gentle auto-cycle through the 3 real live screenshots (pauses on hover & reduced motion)
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      setPreviewIdx((prev) => (prev + 1) % LIVE_PREVIEWS.length);
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
   return (
     <section
       id="hero"
@@ -58,7 +88,6 @@ export function HeroStage({ locale }: HeroStageProps) {
       data-theme="dark"
       className="relative z-10 min-h-[100svh] flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 px-5 sm:px-8 overflow-x-clip"
     >
-      {/* Clean directional obsidian calm behind text side so letters NEVER fight 3D lines */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -125,21 +154,21 @@ export function HeroStage({ locale }: HeroStageProps) {
               onClick={() => scrollTo("#work")}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-4 text-[14.5px] font-semibold text-[#F2F6FC] transition-colors duration-200 hover:border-white/45 hover:bg-white/[0.08] cursor-pointer"
             >
-              <span>{isRtl ? "شاهد أعمالنا" : "Explore Our Work"}</span>
+              <span>{isRtl ? "شاهد 4 مشاريع حقيقية" : "See 4 Live Projects"}</span>
               <ArrowDown className="h-4 w-4 opacity-75" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* End Column: Open living 3D stage framed by ONE crisp real proof window */}
-        <div data-h-fade className="lg:col-span-6 flex justify-center lg:justify-end">
+        {/* End Column: Living real-screenshot showcase cycling through 3 live sites */}
+        <div
+          data-h-fade
+          className="lg:col-span-6 flex justify-center lg:justify-end"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
           <TiltCard className="w-full max-w-[540px] rounded-[26px]" intensity={6}>
-            <button
-              type="button"
-              onClick={() => scrollTo("#work")}
-              className="group block w-full text-start rounded-[26px] border border-white/[0.14] bg-[#060C18]/65 backdrop-blur-xl p-3.5 shadow-[0_32px_90px_rgba(0,0,0,0.55)] cursor-pointer transition-colors hover:border-[#63D9EF]/40"
-            >
-              {/* Crisp minimal browser chrome */}
+            <div className="rounded-[26px] border border-white/[0.14] bg-[#060C18]/72 backdrop-blur-xl p-3.5 shadow-[0_32px_90px_rgba(0,0,0,0.55)]">
               <div className="flex items-center justify-between px-2.5 pb-2.5">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
                   <span className="h-2.5 w-2.5 rounded-full bg-white/18" />
@@ -148,36 +177,56 @@ export function HeroStage({ locale }: HeroStageProps) {
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#63D9EF]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#63D9EF] animate-soft-pulse" aria-hidden="true" />
-                  {isRtl ? "مشروع حقيقي منشور" : "Live Published Work"}
+                  {isRtl ? "مشاريع حقيقية منشورة" : "Live Published Work"}
                 </span>
               </div>
 
-              {/* REAL live screenshot of yemenrussia.com */}
-              <div className="overflow-hidden rounded-[18px] bg-[#0B1220]">
+              <button
+                type="button"
+                onClick={() => scrollTo("#work")}
+                className="group block w-full text-start overflow-hidden rounded-[18px] bg-[#0B1220] cursor-pointer"
+                aria-label={isRtl ? active.arTitle : active.enTitle}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/work/yemenrussia.webp"
-                  alt={isRtl ? "منصة الجالية اليمنية في موسكو" : "Yemeni Community in Moscow live website"}
+                  key={active.src}
+                  src={active.src}
+                  alt={isRtl ? active.arTitle : active.enTitle}
                   width={1200}
-                  height={1068}
-                  className="w-full h-[230px] sm:h-[300px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  height={750}
+                  className="animate-soft-rise w-full h-[230px] sm:h-[300px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-              </div>
+              </button>
 
               <div className="flex items-center justify-between gap-3 px-2.5 pt-3.5 pb-1">
-                <div>
-                  <p className="font-display text-[17px] font-bold text-[#F2F6FC]">
-                    {isRtl ? "الجالية اليمنية في موسكو" : "Yemeni Community in Moscow"}
+                <div className="min-w-0">
+                  <p className="font-display text-[16.5px] font-bold text-[#F2F6FC] truncate">
+                    {isRtl ? active.arTitle : active.enTitle}
                   </p>
                   <p className="text-[12.5px] text-[#8FA4BE]" dir="ltr">
-                    yemenrussia.com
+                    {active.domain}
                   </p>
                 </div>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] text-[#F2F6FC] transition-colors group-hover:bg-[#63D9EF] group-hover:text-[#03050A]">
-                  <ArrowIcon className="h-4.5 w-4.5" aria-hidden="true" />
-                </span>
+
+                {/* Clickable preview selector dots */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {LIVE_PREVIEWS.map((p, idx) => (
+                    <button
+                      key={p.domain}
+                      type="button"
+                      aria-label={isRtl ? p.arTitle : p.enTitle}
+                      onClick={() => setPreviewIdx(idx)}
+                      className="h-2 rounded-full transition-all duration-300 cursor-pointer"
+                      style={{
+                        width: idx === previewIdx ? "22px" : "8px",
+                        backgroundColor:
+                          idx === previewIdx ? "var(--brand-cyan)" : "rgba(255,255,255,0.22)",
+                      }}
+                    />
+                  ))}
+                </div>
               </div>
-            </button>
+            </div>
           </TiltCard>
         </div>
       </div>
