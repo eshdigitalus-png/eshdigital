@@ -110,8 +110,9 @@ export function PrototypeStage({ locale, dict, audienceLabels }: PrototypeStageP
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[960px]">
-        <div className="text-center">
+      <div className="relative z-10 mx-auto max-w-[1320px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        {/* Start Column: Headline + vertical 4-step strip */}
+        <div className="lg:col-span-5 text-start lg:sticky lg:top-28">
           <p
             className="text-[13.5px] font-bold mb-3"
             style={{ color: "var(--brand-cyan)" }}
@@ -121,34 +122,33 @@ export function PrototypeStage({ locale, dict, audienceLabels }: PrototypeStageP
           <h2
             className="font-display font-extrabold text-[#F2F6FC]"
             style={{
-              fontSize: "clamp(2.35rem, 5vw, 4.2rem)",
-              lineHeight: isRtl ? 1.2 : 1.02,
+              fontSize: "clamp(2.2rem, 4.4vw, 3.6rem)",
+              lineHeight: isRtl ? 1.2 : 1.04,
             }}
           >
             {dict.headline}
           </h2>
-          <p className="mt-4 text-[17px] leading-[1.7] text-[#A3B5CC] max-w-[52ch] mx-auto">
+          <p className="mt-4 text-[16.5px] leading-[1.7] text-[#A3B5CC] max-w-[42ch]">
             {dict.subline}
           </p>
+
+          <div className="mt-9 space-y-4">
+            {dict.timeline.map((t) => (
+              <div key={t.index} className="flex items-center gap-4">
+                <span
+                  dir="ltr"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#63D9EF]/35 bg-[#63D9EF]/10 text-[12px] font-bold text-[#63D9EF] tabular-nums"
+                >
+                  {t.index}
+                </span>
+                <p className="text-[15.5px] font-bold text-[#F2F6FC]">{t.title}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Calm 4-step strip */}
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {dict.timeline.map((t) => (
-            <div
-              key={t.index}
-              className="rounded-2xl border border-white/[0.09] bg-white/[0.03] px-4 py-4 text-center"
-            >
-              <span dir="ltr" className="text-[12px] font-bold text-[#63D9EF] tabular-nums">
-                {t.index}
-              </span>
-              <p className="mt-1.5 text-[14.5px] font-bold text-[#F2F6FC]">{t.title}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Sleek glass 3-step request card */}
-        <div className="cinema-glass mt-10 rounded-[28px] p-7 sm:p-11 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
+        {/* End Column: Sleek glass 3-step request card */}
+        <div className="lg:col-span-7 cinema-glass rounded-[28px] p-7 sm:p-11 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
           {!submitted ? (
             <form onSubmit={handleSubmit} noValidate>
               <div className="flex items-center justify-between gap-4 mb-8">

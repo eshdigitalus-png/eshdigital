@@ -1,50 +1,49 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight, ArrowDown } from "lucide-react";
 import type { Locale } from "@/config/site";
-import type { BusinessKey, LocaleDictionary } from "@/data/locales/types";
 import { useSmoothScroll } from "@/components/motion/LenisProvider";
+import { TiltCard } from "@/components/ui/TiltCard";
 
 interface HeroStageProps {
   locale: Locale;
-  dict: LocaleDictionary["hero"];
 }
 
-export function HeroStage({ locale, dict }: HeroStageProps) {
+/**
+ * Brand-new Asymmetric Split Hero — 2-second clarity, zero clutter.
+ * Start side: pure obsidian calm holding ONE bold headline, ONE sentence, ONE clear CTA.
+ * End side: open 3D WebGL sculpture window + real live proof card (yemenrussia.com).
+ */
+export function HeroStage({ locale }: HeroStageProps) {
   const isRtl = locale === "ar";
   const { scrollTo } = useSmoothScroll();
-  const [selectedKey, setSelectedKey] = useState<BusinessKey>(dict.audiences[0].key);
   const sectionRef = useRef<HTMLElement | null>(null);
   const ArrowIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
-
-  const activeAudience =
-    dict.audiences.find((a) => a.key === selectedKey) ?? dict.audiences[0];
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from("[data-hero-line]", {
+      gsap.from("[data-h-line]", {
         clipPath: "inset(100% 0% 0% 0%)",
-        y: 36,
+        y: 32,
         opacity: 0,
-        duration: 0.95,
-        stagger: 0.12,
+        duration: 0.9,
+        stagger: 0.1,
         ease: "power3.out",
-        delay: 0.2,
+        delay: 0.16,
         clearProps: "transform,clipPath",
       });
-
-      gsap.from("[data-hero-fade]", {
+      gsap.from("[data-h-fade]", {
         y: 20,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.09,
+        duration: 0.72,
+        stagger: 0.08,
         ease: "power3.out",
-        delay: 0.42,
+        delay: 0.34,
         clearProps: "transform",
       });
     }, sectionRef);
@@ -57,153 +56,129 @@ export function HeroStage({ locale, dict }: HeroStageProps) {
       id="hero"
       ref={sectionRef}
       data-theme="dark"
-      className="relative z-10 min-h-[100svh] flex flex-col items-center justify-between px-5 sm:px-8 pt-28 pb-7 text-center overflow-x-clip"
+      className="relative z-10 min-h-[100svh] flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 px-5 sm:px-8 overflow-x-clip"
     >
-      {/* Quiet center vignette so text reads like cinema titles over the live 3D sculpture */}
+      {/* Clean directional obsidian calm behind text side so letters NEVER fight 3D lines */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(circle at 50% 48%, rgba(3,5,10,0.48) 0%, rgba(3,5,10,0.22) 48%, rgba(3,5,10,0.78) 100%)",
+          background: isRtl
+            ? "linear-gradient(270deg, rgba(3,5,10,0.92) 0%, rgba(3,5,10,0.72) 48%, rgba(3,5,10,0.18) 100%)"
+            : "linear-gradient(90deg, rgba(3,5,10,0.92) 0%, rgba(3,5,10,0.72) 48%, rgba(3,5,10,0.18) 100%)",
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1040px] w-full flex flex-col items-center my-auto">
-        {/* Colossal clean keynote headline — ONE unmistakable promise */}
-        <h1
-          className="font-display font-extrabold text-[#F2F6FC]"
-          style={{
-            fontSize: isRtl
-              ? "clamp(2.85rem, 8.2vw, 7.2rem)"
-              : "clamp(3.2rem, 9vw, 8.2rem)",
-            lineHeight: isRtl ? 1.18 : 0.95,
-          }}
-        >
-          <span className="line-mask">
-            <span data-hero-line className="block">
-              {dict.line1}
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        {/* Start Column: Pure crystal-clear promise */}
+        <div className="lg:col-span-6 text-start">
+          <h1
+            className="font-display font-extrabold text-[#F2F6FC]"
+            style={{
+              fontSize: isRtl
+                ? "clamp(2.65rem, 5.6vw, 5.2rem)"
+                : "clamp(2.8rem, 6vw, 5.5rem)",
+              lineHeight: isRtl ? 1.18 : 0.98,
+            }}
+          >
+            <span className="line-mask">
+              <span data-h-line className="block">
+                {isRtl ? "نبني مواقع وتطبيقات" : "We build digital systems"}
+              </span>
             </span>
-          </span>
-          <span className="line-mask mt-1">
-            <span
-              data-hero-line
-              className="block"
-              style={{ color: "var(--brand-cyan)" }}
-            >
-              {dict.line2}
+            <span className="line-mask mt-1">
+              <span
+                data-h-line
+                className="block"
+                style={{ color: "var(--brand-cyan)" }}
+              >
+                {isRtl ? "تُكبِّر تجارتك." : "that grow your business."}
+              </span>
             </span>
-          </span>
-        </h1>
-
-        {/* ONE crisp human sentence */}
-        <p
-          data-hero-fade
-          className="mt-7 max-w-[54ch] text-[17px] sm:text-[20px] leading-[1.7] text-[#C8D6E8] font-medium"
-        >
-          {dict.subline}
-        </p>
-
-        {/* Clear dual actions */}
-        <div
-          data-hero-fade
-          className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <button
-            type="button"
-            onClick={() => scrollTo("#prototype")}
-            className="group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 text-[15px] font-bold text-[#03050A] shadow-[0_0_40px_rgba(99,217,239,0.28)] transition-all duration-200 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98] cursor-pointer"
-            style={{ backgroundColor: "var(--brand-cyan)" }}
-          >
-            <span>{dict.primaryCta}</span>
-            <ArrowIcon className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo("#work")}
-            className="inline-flex items-center justify-center rounded-full border border-white/22 bg-white/[0.04] backdrop-blur-sm px-7 py-4 text-[14.5px] font-semibold text-[#F2F6FC] transition-all duration-200 hover:border-white/45 hover:bg-white/[0.08] cursor-pointer"
-          >
-            {dict.secondaryCta}
-          </button>
-        </div>
-
-        {/* Serene floating audience selector — instant Owner.com relevance without clutter */}
-        <div
-          data-hero-fade
-          className="mt-14 w-full max-w-[700px] border-t border-white/[0.12] pt-6"
-        >
-          <div
-            className="flex flex-wrap items-center justify-center gap-2 sm:gap-3"
-            role="tablist"
-          >
-            {dict.audiences.map((aud) => {
-              const active = aud.key === activeAudience.key;
-              return (
-                <button
-                  key={aud.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedKey(aud.key)}
-                  className={`rounded-full px-4 py-1.5 text-[13.5px] font-semibold transition-all duration-200 cursor-pointer ${
-                    active
-                      ? "bg-[#63D9EF]/18 text-[#63D9EF] ring-1 ring-[#63D9EF]/45"
-                      : "text-[#8FA4BE] hover:text-[#F2F6FC]"
-                  }`}
-                >
-                  {aud.label}
-                </button>
-              );
-            })}
-          </div>
+          </h1>
 
           <p
-            key={activeAudience.key}
-            aria-live="polite"
-            className="animate-soft-rise mt-4 text-[15px] sm:text-[16px] leading-[1.65] text-[#DFEAEF]/90 min-h-[30px]"
+            data-h-fade
+            className="mt-6 max-w-[44ch] text-[17.5px] sm:text-[19px] leading-[1.7] text-[#B8C8DC] font-medium"
           >
-            {activeAudience.outcome}
+            {isRtl
+              ? "موقعك، متجرك، ومساعدك الذكي — شاهد نموذجاً مخصصاً مجاناً قبل أن تدفع."
+              : "Websites, online stores, and AI assistants — preview a free custom prototype before you pay."}
           </p>
-        </div>
-      </div>
 
-      {/* Subtle living capability marquee bridging Hero into the white Reality track */}
-      <div
-        className="marquee-wrap relative z-10 w-full overflow-hidden border-t border-white/[0.08] mt-14 pt-5"
-        aria-hidden="true"
-      >
-        <div className="marquee-track flex items-center gap-12 text-[13.5px] font-semibold text-[#8FA4BE]/85">
-          {[...Array(2)].map((_, copyIdx) => (
-            <div key={copyIdx} className="flex items-center gap-12 pe-12 shrink-0">
-              {(locale === "ar"
-                ? [
-                    "مواقع إلكترونية سريعة",
-                    "متاجر وكتالوجات جملة",
-                    "برمجيات وأنظمة مخصصة",
-                    "مساعدات ذكاء اصطناعي",
-                    "هوية بصرية ونمو رقمي",
-                    "نموذج مجاني قبل الدفع",
-                  ]
-                : [
-                    "Modern Websites",
-                    "E-Commerce & B2B",
-                    "Custom Software",
-                    "AI Assistants",
-                    "Brand & Growth",
-                    "Free Prototype First",
-                  ]
-              ).map((label) => (
-                <span key={`${copyIdx}-${label}`} className="inline-flex items-center gap-3 whitespace-nowrap">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: "var(--brand-cyan)" }}
-                  />
-                  {label}
+          <div
+            data-h-fade
+            className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4"
+          >
+            <button
+              type="button"
+              onClick={() => scrollTo("#prototype")}
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 text-[15px] font-bold text-[#03050A] shadow-[0_0_40px_rgba(99,217,239,0.28)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+              style={{ backgroundColor: "var(--brand-cyan)" }}
+            >
+              <span>{isRtl ? "اطلب نموذجك المجاني" : "Get a Free Prototype"}</span>
+              <ArrowIcon className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo("#work")}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-4 text-[14.5px] font-semibold text-[#F2F6FC] transition-colors duration-200 hover:border-white/45 hover:bg-white/[0.08] cursor-pointer"
+            >
+              <span>{isRtl ? "شاهد أعمالنا" : "Explore Our Work"}</span>
+              <ArrowDown className="h-4 w-4 opacity-75" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* End Column: Open living 3D stage framed by ONE crisp real proof window */}
+        <div data-h-fade className="lg:col-span-6 flex justify-center lg:justify-end">
+          <TiltCard className="w-full max-w-[540px] rounded-[26px]" intensity={6}>
+            <button
+              type="button"
+              onClick={() => scrollTo("#work")}
+              className="group block w-full text-start rounded-[26px] border border-white/[0.14] bg-[#060C18]/65 backdrop-blur-xl p-3.5 shadow-[0_32px_90px_rgba(0,0,0,0.55)] cursor-pointer transition-colors hover:border-[#63D9EF]/40"
+            >
+              {/* Crisp minimal browser chrome */}
+              <div className="flex items-center justify-between px-2.5 pb-2.5">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/18" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/18" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#63D9EF]" />
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#63D9EF]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#63D9EF] animate-soft-pulse" aria-hidden="true" />
+                  {isRtl ? "مشروع حقيقي منشور" : "Live Published Work"}
                 </span>
-              ))}
-            </div>
-          ))}
+              </div>
+
+              {/* REAL live screenshot of yemenrussia.com */}
+              <div className="overflow-hidden rounded-[18px] bg-[#0B1220]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/work/yemenrussia.webp"
+                  alt={isRtl ? "منصة الجالية اليمنية في موسكو" : "Yemeni Community in Moscow live website"}
+                  width={1200}
+                  height={1068}
+                  className="w-full h-[230px] sm:h-[300px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-3 px-2.5 pt-3.5 pb-1">
+                <div>
+                  <p className="font-display text-[17px] font-bold text-[#F2F6FC]">
+                    {isRtl ? "الجالية اليمنية في موسكو" : "Yemeni Community in Moscow"}
+                  </p>
+                  <p className="text-[12.5px] text-[#8FA4BE]" dir="ltr">
+                    yemenrussia.com
+                  </p>
+                </div>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] text-[#F2F6FC] transition-colors group-hover:bg-[#63D9EF] group-hover:text-[#03050A]">
+                  <ArrowIcon className="h-4.5 w-4.5" aria-hidden="true" />
+                </span>
+              </div>
+            </button>
+          </TiltCard>
         </div>
       </div>
     </section>

@@ -450,21 +450,29 @@ export function CinematicStage({ locale }: CinematicStageProps) {
       cubeMesh.instanceMatrix.needsUpdate = true;
 
       // Choreographed cinema camera & orbital drift across scroll narrative
-      const servicesWave = Math.sin(Math.min(1, Math.max(0, (s - 0.24) / 0.36)) * Math.PI);
-      const finale = Math.max(0, (s - 0.78) / 0.22);
+      // Hero: shift glowing S-ribbons cleanly toward the visual side (Left in AR, Right in EN)
+      // so the headline side stays razor-clean & readable!
+      const heroWeight = Math.max(0, 1 - s / 0.16);
+      const servicesWave = Math.sin(Math.min(1, Math.max(0, (s - 0.34) / 0.32)) * Math.PI);
+      const finale = Math.max(0, (s - 0.8) / 0.2);
 
-      heroGroup.rotation.y = Math.sin(t * 0.12) * 0.16 + s * 0.9 * dir + pointer.x * 0.18;
+      const targetX =
+        heroWeight * 2.15 * dir * (isCompact ? 0.25 : 1) +
+        servicesWave * -1.1 * dir * (isCompact ? 0.1 : 1);
+
+      heroGroup.position.x = targetX;
+      heroGroup.position.y = -servicesWave * 0.15 + finale * 0.15;
+      heroGroup.rotation.y = Math.sin(t * 0.12) * 0.14 + s * 0.85 * dir + pointer.x * 0.16;
       heroGroup.rotation.x = Math.cos(t * 0.1) * 0.08 + pointer.y * 0.12;
-      heroGroup.position.y = -servicesWave * 0.2 + finale * 0.15;
 
       ringA.rotation.z = t * 0.18 + s * 2.2;
       ringB.rotation.z = -t * 0.13 - s * 1.8;
       ringA.scale.setScalar(1 + finale * 0.18);
       ringB.scale.setScalar(1 - finale * 0.05 + servicesWave * 0.08);
 
-      camera.position.z = 8.2 - servicesWave * 0.75 - finale * 0.7;
-      camera.position.x = pointer.x * 0.35 + servicesWave * 0.55 * dir;
-      camera.position.y = 0.1 + pointer.y * -0.22;
+      camera.position.z = 8.4 - servicesWave * 0.65 - finale * 0.75;
+      camera.position.x = pointer.x * 0.28;
+      camera.position.y = 0.08 + pointer.y * -0.18;
       camera.lookAt(0, 0, 0);
 
       dust.rotation.y = t * 0.015 + s * 0.22;

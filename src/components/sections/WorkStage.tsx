@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpLeft, ArrowUpRight, Globe, Code2 } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight, ExternalLink, CheckCircle2, Code2, Network, Layers } from "lucide-react";
 import type { Locale } from "@/config/site";
 import { getVerifiedProjects, type ProjectRecord } from "@/data/projects";
 import type { LocaleDictionary } from "@/data/locales/types";
@@ -13,57 +13,97 @@ interface WorkStageProps {
   dict: LocaleDictionary["work"];
 }
 
-function ProjectVisualPreview({ id, locale }: { id: string; locale: Locale }) {
-  const isGobah = id === "gobah-tech";
+/**
+ * Full-width alternating editorial trust showcases — placed RIGHT AFTER THE HERO
+ * so business owners immediately see real verified work built by our founder.
+ */
+function WorkFrame({ project, locale }: { project: ProjectRecord; locale: Locale }) {
+  const isYemen = project.id === "yemeni-community-moscow";
+
+  if (isYemen) {
+    return (
+      <div className="rounded-[24px] bg-[#0B1220] p-3 sm:p-4 shadow-[0_28px_70px_rgba(9,16,28,0.18)]">
+        <div className="flex items-center justify-between px-2.5 pb-2.5">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#63D9EF]" />
+          </div>
+          <span className="text-[12px] font-medium text-[#93A6C1]" dir="ltr">
+            yemenrussia.com/ar
+          </span>
+        </div>
+        <div className="overflow-hidden rounded-[16px] bg-white">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/work/yemenrussia.webp"
+            alt={locale === "ar" ? "لقطة حقيقية من موقع الجالية اليمنية في موسكو" : "Live screenshot of Yemeni Community in Moscow"}
+            width={1200}
+            height={1068}
+            loading="lazy"
+            className="w-full h-[260px] sm:h-[380px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // Gobah Tech — honest high-craft platform preview card reflecting real software & network engineering identity
   return (
     <div
-      className="relative h-[220px] sm:h-[260px] rounded-2xl overflow-hidden flex items-center justify-center p-6"
+      className="rounded-[24px] p-3 sm:p-4 shadow-[0_28px_70px_rgba(9,16,28,0.18)]"
       style={{
-        background: isGobah
-          ? "radial-gradient(circle at 30% 25%, #163A6E 0%, #07101F 60%, #03050A 100%)"
-          : "radial-gradient(circle at 70% 28%, #0E4A6B 0%, #061426 58%, #03050A 100%)",
+        background: "linear-gradient(155deg, #071224 0%, #030710 100%)",
       }}
     >
-      {/* Subtle blueprint line accent */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(99,217,239,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(99,217,239,0.22) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
+      <div className="flex items-center justify-between px-2.5 pb-2.5">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#63D9EF]" />
+        </div>
+        <span className="text-[12px] font-medium text-[#93A6C1]" dir="ltr">
+          gobah-tech.ru/ar
+        </span>
+      </div>
 
-      {/* Sleek floating preview frame */}
-      <div className="relative z-10 w-full max-w-[340px] rounded-xl border border-white/[0.16] bg-[#040914]/80 backdrop-blur-md p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.03]">
-        <div className="flex items-center justify-between border-b border-white/[0.1] pb-3 mb-4">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-white/20" />
-            <span className="h-2 w-2 rounded-full bg-white/20" />
-            <span className="h-2 w-2 rounded-full bg-[#63D9EF]" />
-          </div>
-          {isGobah ? (
-            <Code2 className="h-4 w-4 text-[#63D9EF]" />
-          ) : (
-            <Globe className="h-4 w-4 text-[#63D9EF]" />
-          )}
+      <div className="rounded-[16px] border border-white/[0.1] bg-[#040914] p-7 sm:p-10 min-h-[260px] sm:min-h-[380px] flex flex-col justify-between relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -end-20 h-64 w-64 rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(99,217,239,0.22) 0%, transparent 68%)",
+          }}
+        />
+        <div className="relative z-10">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#63D9EF]/30 bg-[#63D9EF]/10 px-3.5 py-1 text-[12px] font-semibold text-[#63D9EF]">
+            {locale === "ar" ? "هندسة برمجيات وشبكات" : "Software & Network Engineering"}
+          </span>
+          <h4 className="font-display mt-5 text-[30px] sm:text-[42px] font-extrabold text-[#F2F6FC] leading-[1.15]">
+            Gobah Tech
+          </h4>
+          <p className="mt-2 text-[16px] sm:text-[18px] text-[#A3B5CC] max-w-[36ch]">
+            {locale === "ar"
+              ? "منصة عصام جوبح الشخصية لاستعراض الخدمات التقنية، الخبرات، والمشاريع المنفّذة."
+              : "Personal software & network engineering platform presenting services, background, and prior work."}
+          </p>
         </div>
 
-        <p className="font-display text-[20px] font-extrabold text-[#F2F6FC]">
-          {isGobah
-            ? "Gobah Tech"
-            : locale === "ar"
-              ? "الجالية اليمنية في موسكو"
-              : "Yemeni Community in Moscow"}
-        </p>
-        <div className="mt-3 space-y-2">
-          <div className="h-2 w-4/5 rounded-full bg-[#63D9EF]/45" />
-          <div className="h-2 w-3/5 rounded-full bg-white/15" />
-        </div>
-        <div className="mt-4 flex gap-2">
-          <span className="h-6 flex-1 rounded-md bg-white/[0.06] border border-white/[0.08]" />
-          <span className="h-6 flex-1 rounded-md bg-[#63D9EF]/18 border border-[#63D9EF]/30" />
+        <div className="relative z-10 mt-8 grid grid-cols-3 gap-3">
+          {[
+            { icon: Code2, label: locale === "ar" ? "تطوير برمجي" : "Software" },
+            { icon: Network, label: locale === "ar" ? "هندسة شبكات" : "Networks" },
+            { icon: Layers, label: locale === "ar" ? "معرض أعمال" : "Portfolio" },
+          ].map(({ icon: Icon, label }) => (
+            <div
+              key={label}
+              className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-3.5 flex flex-col items-start gap-2"
+            >
+              <Icon className="h-4.5 w-4.5 text-[#63D9EF]" aria-hidden="true" />
+              <span className="text-[12.5px] font-semibold text-[#DFEAEF]">{label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -73,6 +113,11 @@ function ProjectVisualPreview({ id, locale }: { id: string; locale: Locale }) {
 export function WorkStage({ locale, dict }: WorkStageProps) {
   const isRtl = locale === "ar";
   const verifiedProjects = getVerifiedProjects();
+  // Display Yemeni Community first (live real screenshot front-and-center for immediate trust!)
+  const ordered = [...verifiedProjects].sort((a, b) =>
+    a.id === "yemeni-community-moscow" ? -1 : b.id === "yemeni-community-moscow" ? 1 : 0
+  );
+
   const [selected, setSelected] = useState<ProjectRecord | null>(null);
   const ArrowIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
 
@@ -80,65 +125,114 @@ export function WorkStage({ locale, dict }: WorkStageProps) {
     <section
       id="work"
       data-theme="light"
-      className="relative z-20 bg-[#F6F8FB] text-[#09101C] py-28 sm:py-36 px-5 sm:px-8"
+      className="relative z-20 bg-[#F6F8FB] text-[#09101C] py-24 sm:py-32 px-5 sm:px-8"
     >
-      <div className="mx-auto max-w-[1220px]">
-        {/* Clean centered heading */}
-        <div className="text-center max-w-[740px] mx-auto">
-          <p
-            className="text-[13.5px] font-bold mb-3"
-            style={{ color: "var(--brand-blue-light-ui)" }}
-          >
-            {dict.label}
-          </p>
-          <h2
-            className="font-display font-extrabold text-[#09101C]"
-            style={{
-              fontSize: "clamp(2.35rem, 5vw, 4.2rem)",
-              lineHeight: isRtl ? 1.2 : 1.02,
-            }}
-          >
-            {dict.headline}
-          </h2>
-          <p className="mt-4 text-[17px] leading-[1.7] text-[#475569]">
+      <div className="mx-auto max-w-[1320px]">
+        {/* Sharp editorial heading */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#09101C]/10">
+          <div>
+            <p
+              className="text-[13.5px] font-bold mb-2.5"
+              style={{ color: "var(--brand-blue-light-ui)" }}
+            >
+              {isRtl ? "دليل حقيقي على الجودة" : "Verified Founder Work"}
+            </p>
+            <h2
+              className="font-display font-extrabold text-[#09101C]"
+              style={{
+                fontSize: "clamp(2.25rem, 4.8vw, 4rem)",
+                lineHeight: isRtl ? 1.2 : 1.04,
+              }}
+            >
+              {dict.headline}
+            </h2>
+          </div>
+
+          <p className="max-w-[44ch] text-[16px] leading-[1.7] text-[#475569]">
             {dict.subline}
           </p>
         </div>
 
-        {/* Two dramatic 3D-tilting visual showcase cards */}
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {verifiedProjects.map((project) => {
+        {/* Alternating giant showcases */}
+        <div className="mt-16 space-y-20 sm:space-y-28">
+          {ordered.map((project, idx) => {
             const c = locale === "ar" ? project.ar : project.en;
-            return (
-              <TiltCard key={project.id} className="rounded-[28px]" intensity={5}>
-                <button
-                  type="button"
-                  onClick={() => setSelected(project)}
-                  className="group w-full h-full rounded-[28px] bg-white p-5 sm:p-6 text-start border border-[#09101C]/[0.07] shadow-[0_14px_45px_rgba(9,16,28,0.05)] transition-shadow duration-300 hover:shadow-[0_26px_70px_rgba(11,83,217,0.14)] cursor-pointer flex flex-col justify-between"
-                >
-                  <div>
-                    <ProjectVisualPreview id={project.id} locale={locale} />
-                    <div className="px-2 pt-6">
-                      <h3 className="font-display text-[26px] sm:text-[30px] font-extrabold text-[#09101C] group-hover:text-[#0B53D9] transition-colors">
-                        {c.title}
-                      </h3>
-                      <p className="mt-2 text-[15.5px] leading-[1.65] text-[#475569]">
-                        {c.subtitle}
-                      </p>
-                    </div>
-                  </div>
+            const reverse = idx % 2 === 1;
 
-                  <div className="px-2 pt-6 pb-2 flex items-center justify-between">
-                    <span
-                      className="inline-flex items-center gap-2 text-[14.5px] font-bold"
-                      style={{ color: "var(--brand-blue-light-ui)" }}
+            return (
+              <div
+                key={project.id}
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
+              >
+                {/* Giant Visual Frame (7 cols) */}
+                <div className={`lg:col-span-7 ${reverse ? "lg:order-2" : ""}`}>
+                  <TiltCard className="rounded-[24px]" intensity={4}>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(project)}
+                      className="block w-full text-start cursor-pointer"
+                      aria-label={c.title}
+                    >
+                      <WorkFrame project={project} locale={locale} />
+                    </button>
+                  </TiltCard>
+                </div>
+
+                {/* Crisp Editorial Story (5 cols) */}
+                <div className={`lg:col-span-5 text-start ${reverse ? "lg:order-1" : ""}`}>
+                  <span
+                    className="inline-flex items-center gap-2 text-[13px] font-bold"
+                    style={{ color: "var(--brand-blue-light-ui)" }}
+                  >
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    {isRtl ? "مشروع منشور للمؤسس" : "Verified Live Build"}
+                  </span>
+
+                  <h3 className="font-display mt-3 text-[30px] sm:text-[40px] font-extrabold text-[#09101C] leading-[1.16]">
+                    {c.title}
+                  </h3>
+
+                  <p className="mt-3 text-[16.5px] leading-[1.72] text-[#475569]">
+                    {c.nature}
+                  </p>
+
+                  <ul className="mt-6 space-y-2.5 text-[14.5px] font-semibold text-[#09101C]">
+                    {c.features.slice(0, 3).map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5">
+                        <span
+                          className="mt-2 h-1.5 w-1.5 rounded-full shrink-0"
+                          style={{ backgroundColor: "var(--brand-blue-light-ui)" }}
+                          aria-hidden="true"
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(project)}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#09101C] px-6 py-3.5 text-[14px] font-bold text-white transition-colors hover:bg-[#0B53D9] cursor-pointer"
                     >
                       <span>{dict.inspectLabel}</span>
-                      <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
-                    </span>
+                      <ArrowIcon className="h-4 w-4" aria-hidden="true" />
+                    </button>
+
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-[14px] font-bold text-[#475569] hover:text-[#0B53D9] transition-colors"
+                      >
+                        <span dir="ltr">{project.url.replace("https://", "").replace("/ar", "")}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
-                </button>
-              </TiltCard>
+                </div>
+              </div>
             );
           })}
         </div>

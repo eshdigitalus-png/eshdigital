@@ -7,9 +7,9 @@ import { AmbientCursor } from "@/components/ui/AmbientCursor";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { Preloader } from "@/components/sections/Preloader";
 import { HeroStage } from "@/components/sections/HeroStage";
-import { PainToOutcome } from "@/components/sections/PainToOutcome";
-import { ServicesStage } from "@/components/sections/ServicesStage";
 import { WorkStage } from "@/components/sections/WorkStage";
+import { ServicesStage } from "@/components/sections/ServicesStage";
+import { PainToOutcome } from "@/components/sections/PainToOutcome";
 import { PrototypeStage } from "@/components/sections/PrototypeStage";
 import { FaqStage } from "@/components/sections/FaqStage";
 import { FinaleStage } from "@/components/sections/FinaleStage";
@@ -18,6 +18,16 @@ interface HomeViewProps {
   locale: Locale;
 }
 
+/**
+ * Trust-first narrative sequence:
+ * 01 Hero (2-second clarity + live real proof window)
+ * 02 Real Work (yemenrussia.com real screenshot + Gobah Tech giant showcases)
+ * 03 Services Bento (all 5 systems scannable at a glance)
+ * 04 Reality Track (horizontal GSAP cinema scroll 01 -> 08)
+ * 05 Prototype Studio (split 4-step promise + 3-step composer)
+ * 06 FAQ Editorial (sticky search/categories + all 33 honest answers)
+ * 07 Finale (full bilingual lockup soaring over living WebGL sculpture)
+ */
 export function HomeView({ locale }: HomeViewProps) {
   const dict = getDictionary(locale);
 
@@ -34,10 +44,10 @@ export function HomeView({ locale }: HomeViewProps) {
       <Preloader dict={dict.preloader} />
       <SiteHeader locale={locale} dict={dict} />
       <main className="relative z-10">
-        <HeroStage locale={locale} dict={dict.hero} />
-        <PainToOutcome locale={locale} dict={dict.reality} />
-        <ServicesStage locale={locale} dict={dict.services} />
+        <HeroStage locale={locale} />
         <WorkStage locale={locale} dict={dict.work} />
+        <ServicesStage locale={locale} dict={dict.services} />
+        <PainToOutcome locale={locale} dict={dict.reality} />
         <PrototypeStage
           locale={locale}
           dict={dict.prototype}

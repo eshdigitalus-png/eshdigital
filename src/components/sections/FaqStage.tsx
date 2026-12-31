@@ -44,10 +44,11 @@ export function FaqStage({ locale, dict }: FaqStageProps) {
       data-theme="light"
       className="relative z-20 bg-[#F6F8FB] text-[#09101C] py-28 sm:py-36 px-5 sm:px-8"
     >
-      <div className="mx-auto max-w-[980px]">
-        <div className="text-center">
+      <div className="mx-auto max-w-[1320px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        {/* Sticky Start Column: Title, Search, Vertical Categories */}
+        <div className="lg:col-span-4 lg:sticky lg:top-28 text-start">
           <p
-            className="text-[13.5px] font-bold mb-3"
+            className="text-[13.5px] font-bold mb-2.5"
             style={{ color: "var(--brand-blue-light-ui)" }}
           >
             {dict.label}
@@ -55,139 +56,145 @@ export function FaqStage({ locale, dict }: FaqStageProps) {
           <h2
             className="font-display font-extrabold text-[#09101C]"
             style={{
-              fontSize: "clamp(2.25rem, 4.6vw, 3.8rem)",
-              lineHeight: isRtl ? 1.2 : 1.05,
+              fontSize: "clamp(2rem, 3.8vw, 3.1rem)",
+              lineHeight: isRtl ? 1.2 : 1.08,
             }}
           >
             {dict.headline}
           </h2>
-          <p className="mt-4 text-[16.5px] leading-[1.7] text-[#475569] max-w-[54ch] mx-auto">
+          <p className="mt-3 text-[15.5px] leading-[1.7] text-[#475569]">
             {dict.subline}
           </p>
-        </div>
 
-        {/* Clean search input */}
-        <div className="mt-10 relative max-w-[520px] mx-auto">
-          <Search className="h-4.5 w-4.5 text-[#64748B] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={dict.searchPlaceholder}
-            className="w-full rounded-full border border-[#09101C]/12 bg-white ps-11 pe-11 py-3.5 text-[15px] text-[#09101C] placeholder:text-[#94A3B8] shadow-[0_4px_20px_rgba(9,16,28,0.03)] focus:border-[#0B53D9] focus:outline-none"
-          />
-          {query && (
+          <div className="mt-7 relative">
+            <Search className="h-4.5 w-4.5 text-[#64748B] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" aria-hidden="true" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={dict.searchPlaceholder}
+              className="w-full rounded-2xl border border-[#09101C]/12 bg-white ps-11 pe-11 py-3 text-[14.5px] text-[#09101C] placeholder:text-[#94A3B8] shadow-[0_4px_18px_rgba(9,16,28,0.03)] focus:border-[#0B53D9] focus:outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                aria-label={dict.clearSearch}
+                onClick={() => setQuery("")}
+                className="absolute top-1/2 -translate-y-1/2 end-4 text-[#64748B] hover:text-[#09101C] cursor-pointer"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+
+          <div
+            className="mt-6 flex flex-wrap lg:flex-col gap-2"
+            role="tablist"
+          >
+            {faqCategories.map((cat) => {
+              const active = !query.trim() && activeTab === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setQuery("");
+                    setActiveTab(cat.id);
+                    setOpenId(cat.items[0]?.id ?? null);
+                  }}
+                  className={`rounded-xl px-4 py-2.5 text-start text-[14px] font-bold transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                    active
+                      ? "bg-[#09101C] text-white"
+                      : "bg-white text-[#475569] border border-[#09101C]/[0.07] hover:text-[#09101C]"
+                  }`}
+                >
+                  <span>{cat.label[locale]}</span>
+                  <span className="text-[12px] opacity-65 tabular-nums" dir="ltr">
+                    {cat.items.length}
+                  </span>
+                </button>
+              );
+            })}
+
             <button
               type="button"
-              aria-label={dict.clearSearch}
-              onClick={() => setQuery("")}
-              className="absolute top-1/2 -translate-y-1/2 end-4 text-[#64748B] hover:text-[#09101C] cursor-pointer"
+              role="tab"
+              aria-selected={!query.trim() && activeTab === "all"}
+              onClick={() => {
+                setQuery("");
+                setActiveTab("all");
+              }}
+              className={`rounded-xl px-4 py-2.5 text-start text-[14px] font-bold transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                !query.trim() && activeTab === "all"
+                  ? "bg-[#09101C] text-white"
+                  : "bg-white text-[#475569] border border-[#09101C]/[0.07] hover:text-[#09101C]"
+              }`}
             >
-              <X className="h-4 w-4" />
+              <span>{dict.allTab}</span>
+              <span className="text-[12px] opacity-65 tabular-nums" dir="ltr">
+                33
+              </span>
             </button>
-          )}
+          </div>
         </div>
 
-        {/* Calm pill tabs */}
-        <div
-          className="mt-7 flex flex-wrap items-center justify-center gap-2"
-          role="tablist"
-        >
-          {faqCategories.map((cat) => {
-            const active = !query.trim() && activeTab === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setQuery("");
-                  setActiveTab(cat.id);
-                  setOpenId(cat.items[0]?.id ?? null);
-                }}
-                className={`rounded-full px-4 py-2 text-[13.5px] font-bold transition-all cursor-pointer ${
-                  active
-                    ? "bg-[#09101C] text-white"
-                    : "bg-white text-[#475569] border border-[#09101C]/[0.08] hover:text-[#09101C]"
-                }`}
-              >
-                {cat.label[locale]}
-              </button>
-            );
-          })}
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={!query.trim() && activeTab === "all"}
-            onClick={() => {
-              setQuery("");
-              setActiveTab("all");
-            }}
-            className={`rounded-full px-4 py-2 text-[13.5px] font-bold transition-all cursor-pointer ${
-              !query.trim() && activeTab === "all"
-                ? "bg-[#09101C] text-white"
-                : "bg-white text-[#475569] border border-[#09101C]/[0.08] hover:text-[#09101C]"
-            }`}
-          >
-            {dict.allTab} (33)
-          </button>
-        </div>
-
-        {/* Clean airy white accordion */}
-        <div className="mt-10 rounded-[26px] bg-white border border-[#09101C]/[0.07] shadow-[0_12px_40px_rgba(9,16,28,0.04)] divide-y divide-[#09101C]/[0.07] px-5 sm:px-9">
-          {filteredItems.length === 0 ? (
-            <div className="py-14 text-center text-[15.5px] text-[#475569]">
-              {dict.noResults}
-            </div>
-          ) : (
-            filteredItems.map((item) => {
-              const isOpen = openId === item.id;
-              return (
-                <div key={item.id}>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenId(isOpen ? null : item.id)}
-                    className="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-start cursor-pointer"
-                  >
-                    <span className="font-display text-[17.5px] sm:text-[19.5px] font-bold leading-[1.4] text-[#09101C]">
-                      {item.question[locale]}
-                    </span>
-                    <span
-                      className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full"
-                      style={{
-                        backgroundColor: isOpen
-                          ? "rgba(11,83,217,0.1)"
-                          : "rgba(9,16,28,0.04)",
-                        color: isOpen ? "var(--brand-blue-light-ui)" : "#475569",
-                      }}
+        {/* End Column: Spacious white accordion */}
+        <div className="lg:col-span-8">
+          <div className="rounded-[26px] bg-white border border-[#09101C]/[0.07] shadow-[0_12px_40px_rgba(9,16,28,0.04)] divide-y divide-[#09101C]/[0.07] px-5 sm:px-9">
+            {filteredItems.length === 0 ? (
+              <div className="py-14 text-center text-[15.5px] text-[#475569]">
+                {dict.noResults}
+              </div>
+            ) : (
+              filteredItems.map((item) => {
+                const isOpen = openId === item.id;
+                return (
+                  <div key={item.id}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenId(isOpen ? null : item.id)}
+                      className="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-start cursor-pointer"
                     >
-                      {isOpen ? (
-                        <Minus className="h-4 w-4" />
-                      ) : (
-                        <Plus className="h-4 w-4" />
-                      )}
-                    </span>
-                  </button>
+                      <span className="font-display text-[17.5px] sm:text-[19.5px] font-bold leading-[1.4] text-[#09101C]">
+                        {item.question[locale]}
+                      </span>
+                      <span
+                        className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full"
+                        style={{
+                          backgroundColor: isOpen
+                            ? "rgba(11,83,217,0.1)"
+                            : "rgba(9,16,28,0.04)",
+                          color: isOpen ? "var(--brand-blue-light-ui)" : "#475569",
+                        }}
+                      >
+                        {isOpen ? (
+                          <Minus className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Plus className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </span>
+                    </button>
 
-                  {isOpen && (
-                    <div className="pb-6 pe-6 max-w-[68ch]">
-                      <p className="text-[15.5px] leading-[1.8] text-[#475569]">
-                        {item.answer[locale]}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              );
-            })
-          )}
+                    {isOpen && (
+                      <div className="pb-6 pe-6 max-w-[68ch]">
+                        <p className="text-[15.5px] leading-[1.8] text-[#475569]">
+                          {item.answer[locale]}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          <p className="mt-6 text-[13.5px] leading-[1.7] text-[#64748B]">
+            {dict.policyNote}
+          </p>
         </div>
-
-        <p className="mt-8 text-center text-[13.5px] leading-[1.7] text-[#64748B] max-w-[68ch] mx-auto">
-          {dict.policyNote}
-        </p>
       </div>
     </section>
   );
