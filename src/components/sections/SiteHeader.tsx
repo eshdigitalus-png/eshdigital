@@ -30,16 +30,15 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
       const sections = Array.from(
         document.querySelectorAll<HTMLElement>("section[data-theme]")
       );
-      const probeY = 120;
+      const probeY = 64;
       let detected: "dark" | "light" = "dark";
       let hash = "";
 
       for (const sec of sections) {
         const rect = sec.getBoundingClientRect();
-        if (rect.top <= probeY && rect.bottom >= probeY) {
+        if (rect.top <= probeY && rect.bottom > probeY) {
           detected = sec.dataset.theme === "light" ? "light" : "dark";
           if (sec.id && sec.id !== "hero") hash = `#${sec.id}`;
-          break;
         }
       }
       setSurface(detected);

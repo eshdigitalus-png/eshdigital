@@ -1,41 +1,38 @@
 # ESH DIGITAL — Frontend Design & Motion System
 
 ## Brand Essence
-- Agency: ESH DIGITAL (eshdigital.net) — Founded by Essam, Saleh, and Hisham.
-- Creative Blend: 70% Owner.com (commercial clarity, business-owner empathy, conversion focus), 20% Oryzo AI (cinematic dark hero focus), 10% Lando Norris (bold editorial typography rhythm, alternating contrast, fast mobile performance).
-- Default Language: English (`en`, LTR) for the US market. Full secondary language: Arabic (`ar`, RTL) with mirrored layouts and animations.
+- Agency: ESH DIGITAL (`eshdigital.net`) — Founded by Essam, Saleh, and Hisham.
+- Creative Blend: Calm cinematic clarity inspired by Oryzo AI (deep obsidian studio lighting + WebGL centerpiece), Lando Norris (bold editorial rhythm + stark dark/light wipes), and Owner.com (instant business-owner empathy + friction-free conversion).
+- Languages: English (`/` default, LTR) and Arabic (`/ar`, RTL, **100% pure Arabic — zero English jargon tags**).
 
-## Color Tokens (CSS Variables)
-- `--bg-dark`: `#070B14` (deep architectural obsidian-navy, NOT pure black)
-- `--surface-dark`: `#0D1424` (elevated dark cards/panels)
-- `--bg-light`: `#F6F7F9` (crisp editorial off-white for contrast sections)
+## Extracted Brand Palette (from `public/brand/logo2.jpeg`)
+- `--bg-void`: `#03050A` (deep architectural obsidian void)
+- `--surface-dark`: `#070C17`
+- `--bg-light`: `#F6F8FB` (airy gallery off-white)
 - `--surface-light`: `#FFFFFF`
-- `--ink-on-dark`: `#F2F5FA`
-- `--muted-on-dark`: `#94A3B8`
-- `--ink-on-light`: `#0B1220`
-- `--muted-on-light`: `#475569`
-- `--brand-blue`: `#1D63FF` *(PLACEHOLDER: update immediately from final ESH DIGITAL SVG logo)*
-- `--brand-blue-soft`: `#4F8AFF`
-- `--border-dark`: `rgba(255, 255, 255, 0.08)`
-- `--border-light`: `rgba(11, 18, 32, 0.08)`
+- `--brand-cyan`: `#63D9EF` (Electric Cyan — primary highlight & WebGL rim light)
+- `--brand-blue`: `#376BB3` (Cosmic Blue — midtone & secondary WebGL edge light)
+- `--brand-deep`: `#0A1A31` (Deep Navy — studio ambient shadow)
+- `--brand-ice`: `#DFEAEF` (metallic highlight)
+- `--brand-blue-light-ui`: `#0B53D9` (WCAG high-contrast accent on `#F6F8FB` light bands)
 
 ## Typography
-- English: `Plus Jakarta Sans` (display/headings, tight tracking `-0.03em`) + `Inter` (body, high legibility).
-- Arabic: `IBM Plex Sans Arabic` (clean modern geometric Arabic matching English x-height and corporate weight).
-- Scale: Responsive `clamp()` for hero headlines; keep line length under 65ch for body copy.
+- English (`/`): `Inter Tight` (display/headings, tight `-0.035em`) + `Inter` (body).
+- Arabic (`/ar`): **`Cairo` (القاهرة, weights 400–900)** across ALL headings and body text with comfortable Arabic line-height (`1.18–1.22` display, `1.65–1.8` body). Never apply negative letter-spacing to Arabic.
 
-## Motion Grammar (Restrained & Connected)
-- Persistent Motif: A single thin geometric blue SVG circuit line (`strokeWidth: 1.25–1.5`) guiding the user down the page and tying section transitions together.
-- Engine: `lenis` synced to `gsap` ScrollTrigger via `gsap.ticker`. Wrap all GSAP logic in `gsap.context()` and clean up on unmount.
-- GPU-only properties: `transform`, `opacity`, `clip-path`, SVG `strokeDashoffset`. Never animate `width`, `height`, `top`, `left`, or heavy box-shadows.
-- Easing: Custom architectural curve `power3.out` / `cubic-bezier(0.22, 1, 0.36, 1)`. No bouncy cartoon easing.
-- Accessibility & Mobile: Always respect `prefers-reduced-motion: reduce`. Use `gsap.matchMedia()` to lighten pinned/scrub animations on viewports under `768px`.
+## Brand Assets
+- Header lockup: `public/brand/optimized/header-lockup.webp` (transparent WebP from `ESH-Digital.png`). Over light sections, place inside obsidian capsule (`#050A14`).
+- Finale lockup: `public/brand/optimized/lockup-final.webp` (native RGBA transparency over WebGL).
+- Preloader emblem: `public/brand/optimized/emblem-alpha.webp`.
+- Social share cards (`1200×630` JPEG ~87 KB): `og-en.jpg` (`/`) and `og-ar.jpg` (`/ar`).
 
-## Strict Anti-Slop & Integrity Bans
-1. NO purple/magenta neon gradients, floating glowing orbs, generic SaaS bento blobs, or sci-fi robot imagery.
-2. NO heavy WebGL / Three.js unless explicitly requested in a later phase — prioritize 60fps clarity.
-3. NO fabricated metrics, fake testimonials, invented revenue numbers, fake client counts, or fake star ratings.
-4. NO unverified URLs shown live (`isVerified: false` hides the card/link in production unless preview flag is set).
-5. Present founder prior projects honestly as "Selected Work Built by Our Founder", not agency client counts.
-6. Support RTL seamlessly: flip horizontal translations, directional arrows, circuit bends, and progress rail side when `dir="rtl"`.
-7. Ensure every interactive button and form handles state gracefully without dead `#` links.
+## Motion & WebGL Grammar
+- Vanilla `three` full-bleed fixed canvas (`CinematicStage.tsx`), DPR clamped `≤ 2`, full geometry/material/texture disposal on unmount.
+- `lenis` synced with `gsap` ScrollTrigger via `gsap.ticker`, wrapped in `gsap.context()` / `gsap.matchMedia()`.
+- GPU-only animations (`transform`, `opacity`, `clip-path`). Always honor `prefers-reduced-motion: reduce`.
+
+## Integrity & Anti-Slop Bans
+1. NO generic SaaS clutter, purple/magenta neon blobs, or walls of cramped tags.
+2. NO fabricated metrics, fake testimonials, invented revenue numbers, or fake client counts.
+3. NO unverified URLs live (`ygcarss.com` stays `isVerified: false` until verified).
+4. ONE clear message per viewport — let whitespace, typography, and real 3D lighting carry the impact.

@@ -57,7 +57,7 @@ export function HeroStage({ locale, dict }: HeroStageProps) {
       id="hero"
       ref={sectionRef}
       data-theme="dark"
-      className="relative z-10 min-h-[100svh] flex flex-col items-center justify-center px-5 sm:px-8 pt-24 pb-16 text-center"
+      className="relative z-10 min-h-[100svh] flex flex-col items-center justify-between px-5 sm:px-8 pt-28 pb-7 text-center overflow-x-clip"
     >
       {/* Quiet center vignette so text reads like cinema titles over the live 3D sculpture */}
       <div
@@ -69,7 +69,7 @@ export function HeroStage({ locale, dict }: HeroStageProps) {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1040px] w-full flex flex-col items-center">
+      <div className="relative z-10 mx-auto max-w-[1040px] w-full flex flex-col items-center my-auto">
         {/* Colossal clean keynote headline — ONE unmistakable promise */}
         <h1
           className="font-display font-extrabold text-[#F2F6FC]"
@@ -160,10 +160,50 @@ export function HeroStage({ locale, dict }: HeroStageProps) {
 
           <p
             key={activeAudience.key}
+            aria-live="polite"
             className="animate-soft-rise mt-4 text-[15px] sm:text-[16px] leading-[1.65] text-[#DFEAEF]/90 min-h-[30px]"
           >
             {activeAudience.outcome}
           </p>
+        </div>
+      </div>
+
+      {/* Subtle living capability marquee bridging Hero into the white Reality track */}
+      <div
+        className="marquee-wrap relative z-10 w-full overflow-hidden border-t border-white/[0.08] mt-14 pt-5"
+        aria-hidden="true"
+      >
+        <div className="marquee-track flex items-center gap-12 text-[13.5px] font-semibold text-[#8FA4BE]/85">
+          {[...Array(2)].map((_, copyIdx) => (
+            <div key={copyIdx} className="flex items-center gap-12 pe-12 shrink-0">
+              {(locale === "ar"
+                ? [
+                    "مواقع إلكترونية سريعة",
+                    "متاجر وكتالوجات جملة",
+                    "برمجيات وأنظمة مخصصة",
+                    "مساعدات ذكاء اصطناعي",
+                    "هوية بصرية ونمو رقمي",
+                    "نموذج مجاني قبل الدفع",
+                  ]
+                : [
+                    "Modern Websites",
+                    "E-Commerce & B2B",
+                    "Custom Software",
+                    "AI Assistants",
+                    "Brand & Growth",
+                    "Free Prototype First",
+                  ]
+              ).map((label) => (
+                <span key={`${copyIdx}-${label}`} className="inline-flex items-center gap-3 whitespace-nowrap">
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: "var(--brand-cyan)" }}
+                  />
+                  {label}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

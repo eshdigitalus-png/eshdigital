@@ -6,6 +6,7 @@ import type { Locale } from "@/config/site";
 import { getVerifiedProjects, type ProjectRecord } from "@/data/projects";
 import type { LocaleDictionary } from "@/data/locales/types";
 import { CaseStudyDrawer } from "@/components/ui/CaseStudyDrawer";
+import { TiltCard } from "@/components/ui/TiltCard";
 
 interface WorkStageProps {
   locale: Locale;
@@ -104,39 +105,40 @@ export function WorkStage({ locale, dict }: WorkStageProps) {
           </p>
         </div>
 
-        {/* Two dramatic visual showcase cards */}
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8 perspective-1200">
+        {/* Two dramatic 3D-tilting visual showcase cards */}
+        <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
           {verifiedProjects.map((project) => {
             const c = locale === "ar" ? project.ar : project.en;
             return (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => setSelected(project)}
-                className="group rounded-[28px] bg-white p-5 sm:p-6 text-start border border-[#09101C]/[0.07] shadow-[0_14px_45px_rgba(9,16,28,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_70px_rgba(11,83,217,0.12)] cursor-pointer flex flex-col justify-between"
-              >
-                <div>
-                  <ProjectVisualPreview id={project.id} locale={locale} />
-                  <div className="px-2 pt-6">
-                    <h3 className="font-display text-[26px] sm:text-[30px] font-extrabold text-[#09101C] group-hover:text-[#0B53D9] transition-colors">
-                      {c.title}
-                    </h3>
-                    <p className="mt-2 text-[15.5px] leading-[1.65] text-[#475569]">
-                      {c.subtitle}
-                    </p>
+              <TiltCard key={project.id} className="rounded-[28px]" intensity={5}>
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="group w-full h-full rounded-[28px] bg-white p-5 sm:p-6 text-start border border-[#09101C]/[0.07] shadow-[0_14px_45px_rgba(9,16,28,0.05)] transition-shadow duration-300 hover:shadow-[0_26px_70px_rgba(11,83,217,0.14)] cursor-pointer flex flex-col justify-between"
+                >
+                  <div>
+                    <ProjectVisualPreview id={project.id} locale={locale} />
+                    <div className="px-2 pt-6">
+                      <h3 className="font-display text-[26px] sm:text-[30px] font-extrabold text-[#09101C] group-hover:text-[#0B53D9] transition-colors">
+                        {c.title}
+                      </h3>
+                      <p className="mt-2 text-[15.5px] leading-[1.65] text-[#475569]">
+                        {c.subtitle}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="px-2 pt-6 pb-2 flex items-center justify-between">
-                  <span
-                    className="inline-flex items-center gap-2 text-[14.5px] font-bold"
-                    style={{ color: "var(--brand-blue-light-ui)" }}
-                  >
-                    <span>{dict.inspectLabel}</span>
-                    <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
-                  </span>
-                </div>
-              </button>
+                  <div className="px-2 pt-6 pb-2 flex items-center justify-between">
+                    <span
+                      className="inline-flex items-center gap-2 text-[14.5px] font-bold"
+                      style={{ color: "var(--brand-blue-light-ui)" }}
+                    >
+                      <span>{dict.inspectLabel}</span>
+                      <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </button>
+              </TiltCard>
             );
           })}
         </div>

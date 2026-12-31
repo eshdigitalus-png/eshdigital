@@ -5,6 +5,7 @@ import { Check, Sparkles, ArrowUpLeft, ArrowUpRight, Globe, ShoppingBag, BarChar
 import type { Locale } from "@/config/site";
 import type { LocaleDictionary, ServiceKey } from "@/data/locales/types";
 import { useSmoothScroll } from "@/components/motion/LenisProvider";
+import { TiltCard } from "@/components/ui/TiltCard";
 
 interface ServicesStageProps {
   locale: Locale;
@@ -62,7 +63,7 @@ function VisualShowcase({
 
     case "ecommerce":
       return (
-        <div className="space-y-3.5">
+        <div className="space-y-3.5 sheen-sweep rounded-2xl">
           {visuals.storeItems.map((item, idx) => (
             <div
               key={item.name}
@@ -100,9 +101,10 @@ function VisualShowcase({
             {[42, 68, 52, 82, 64, 94, 78, 98].map((h, i) => (
               <div
                 key={i}
-                className="flex-1 rounded-t-lg transition-all duration-700"
+                className="animate-bar-breath flex-1 rounded-t-lg"
                 style={{
                   height: `${h}%`,
+                  animationDelay: `${i * 0.25}s`,
                   background:
                     i >= 5
                       ? "linear-gradient(to top, rgba(55,107,179,0.6), rgba(99,217,239,0.95))"
@@ -255,53 +257,55 @@ export function ServicesStage({ locale, dict }: ServicesStageProps) {
           })}
         </div>
 
-        {/* Single breathtaking luminous showcase plate */}
-        <div
-          key={active.key}
-          className="animate-soft-rise cinema-glass mt-10 rounded-[28px] p-7 sm:p-11 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
-        >
-          <div className="lg:col-span-5 text-start">
-            <span
-              dir="ltr"
-              className="text-[14px] font-bold tabular-nums text-[#63D9EF]"
-            >
-              {active.index} / 05
-            </span>
-            <h3 className="font-display mt-3 text-[28px] sm:text-[36px] font-extrabold text-[#F2F6FC] leading-[1.22]">
-              {active.title}
-            </h3>
-            <p className="mt-4 text-[16.5px] leading-[1.72] text-[#B8C8DC]">
-              {active.summary}
-            </p>
+        {/* Single breathtaking luminous showcase plate with physical 3D tilt */}
+        <TiltCard className="mt-10 rounded-[28px]" intensity={4.5}>
+          <div
+            key={active.key}
+            className="animate-soft-rise cinema-glass rounded-[28px] p-7 sm:p-11 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
+          >
+            <div className="lg:col-span-5 text-start">
+              <span
+                dir="ltr"
+                className="text-[14px] font-bold tabular-nums text-[#63D9EF]"
+              >
+                {active.index} / 05
+              </span>
+              <h3 className="font-display mt-3 text-[28px] sm:text-[36px] font-extrabold text-[#F2F6FC] leading-[1.22]">
+                {active.title}
+              </h3>
+              <p className="mt-4 text-[16.5px] leading-[1.72] text-[#B8C8DC]">
+                {active.summary}
+              </p>
 
-            <ul className="mt-6 space-y-3">
-              {active.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-3 text-[15px] font-semibold text-[#EFF5FB]"
-                >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#63D9EF]/18 text-[#63D9EF]">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+              <ul className="mt-6 space-y-3">
+                {active.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-[15px] font-semibold text-[#EFF5FB]"
+                  >
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#63D9EF]/18 text-[#63D9EF]">
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-            <button
-              type="button"
-              onClick={() => scrollTo("#prototype")}
-              className="mt-8 inline-flex items-center gap-2 text-[14.5px] font-bold text-[#63D9EF] hover:text-white transition-colors cursor-pointer"
-            >
-              <span>{locale === "en" ? "Preview this for my business" : "اطلب نموذجاً مشابهاً لنشاطك"}</span>
-              <ArrowIcon className="h-4 w-4" />
-            </button>
+              <button
+                type="button"
+                onClick={() => scrollTo("#prototype")}
+                className="mt-8 inline-flex items-center gap-2 text-[14.5px] font-bold text-[#63D9EF] hover:text-white transition-colors cursor-pointer"
+              >
+                <span>{locale === "en" ? "Preview this for my business" : "اطلب نموذجاً مشابهاً لنشاطك"}</span>
+                <ArrowIcon className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="lg:col-span-7">
+              <VisualShowcase serviceKey={active.key} visuals={dict.visuals} />
+            </div>
           </div>
-
-          <div className="lg:col-span-7">
-            <VisualShowcase serviceKey={active.key} visuals={dict.visuals} />
-          </div>
-        </div>
+        </TiltCard>
 
         <p className="mt-8 text-center text-[14px] text-[#8FA4BE]">
           {dict.ongoingNote}

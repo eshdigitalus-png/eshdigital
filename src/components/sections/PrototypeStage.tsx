@@ -329,7 +329,11 @@ export function PrototypeStage({ locale, dict, audienceLabels }: PrototypeStageP
               )}
 
               {error && (
-                <p className="mt-4 text-[14px] font-semibold text-[#FCA5A5]" role="alert">
+                <p
+                  className="mt-4 text-[14px] font-semibold text-[#FCA5A5]"
+                  role="alert"
+                  aria-live="polite"
+                >
                   {error}
                 </p>
               )}
